@@ -1,0 +1,28 @@
+{
+  "chunks": [
+    {
+      "name": "f1",
+      "file": "chunks/web/f1.glb"
+    },
+    {
+      "name": "f2",
+      "file": "chunks/web/f2.glb"
+    },
+    {
+      "name": "l1",
+      "file": "chunks/web/l1.glb"
+    },
+    {
+      "name": "l2",
+      "file": "chunks/web/l2.glb"
+    },
+    {
+      "name": "outdoor",
+      "file": "chunks/web/outdoor.glb"
+    },
+    {
+      "name": "roof",
+      "file": "chunks/web/roof.glb"
+    }
+  ]
+}
