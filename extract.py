@@ -2,10 +2,10 @@
 """從 春草廬.html（313MB 單檔）抽出檢視器，改載入 chunks/web/*.glb。
 
 產物：
-  site/index.html          ← head+CSS＋aside/main 標記＋script 引入
-  site/app.js              ← 原 app JS，boot 段改為 manifest+chunk 載入
-  site/vendor/meshopt_decoder.js
-  site/manifest.json
+  docs/index.html          ← head+CSS＋aside/main 標記＋script 引入
+  docs/app.js              ← 原 app JS，boot 段改為 manifest+chunk 載入
+  docs/vendor/meshopt_decoder.js
+  docs/manifest.json
 
 來源 春草廬.html 唯讀。區塊位置（已驗證）：
   0..8012        doctype/title/meta + <style>
@@ -18,7 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "春草廬.html"
-SITE = ROOT / "deploy" / "site"
+SITE = ROOT / "deploy" / "docs"
 DECODER_SRC = ROOT / "deploy" / "node_modules" / "three" / "examples" / "jsm" / "libs" / "meshopt_decoder.module.js"
 
 CHUNKS = ["f1", "f2", "l1", "l2", "outdoor", "roof"]
@@ -81,7 +81,7 @@ def main():
 
     for p in ["index.html", "app.js", "vendor/meshopt_decoder.js", "manifest.json"]:
         print(f"{p:32s} {(SITE / p).stat().st_size / 1024:10.1f} KB")
-    print("done: site/ 抽取完成")
+    print("done: docs/ 抽取完成")
 
 
 if __name__ == "__main__":

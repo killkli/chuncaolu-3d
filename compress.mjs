@@ -14,7 +14,7 @@ const io = new NodeIO();
 io.registerExtensions([EXTMeshoptCompression]);
 io.registerDependencies({ "meshopt.encoder": MeshoptEncoder, "meshopt.decoder": MeshoptDecoder });
 const names = ['f1', 'f2', 'l1', 'l2', 'outdoor', 'roof'];
-await mkdir('site/chunks/web', { recursive: true });
+await mkdir('docs/chunks/web', { recursive: true });
 
 let totalRaw = 0, totalWeb = 0;
 for (const name of names) {
@@ -25,7 +25,7 @@ for (const name of names) {
   transforms.push(texture({ format: 'webp', quality: 82, encoder: sharp }));
   transforms.push(meshopt({ encoder: MeshoptEncoder }));
   await doc.transform(...transforms);
-  const out = `site/chunks/web/${name}.glb`;
+  const out = `docs/chunks/web/${name}.glb`;
   await io.write(out, doc);
   const { stat } = await import('node:fs/promises');
   const raw = (await stat(`chunks/raw/${name}.glb`)).size;

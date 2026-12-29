@@ -23,9 +23,9 @@
 
 ```
 python3 split.py        # Home.glb → chunks/raw/*.glb（依節點名字首分組，純 Python 無依賴）
-node compress.mjs       # chunks/raw → site/chunks/web（WebP＋meshopt；可加 --si）
-python3 extract.py      # 春草廬.html → site/（index.html＋app.js＋vendor decoder＋manifest）
-（compress.mjs 直接寫 site/chunks/web，無需複製）
+node compress.mjs       # chunks/raw → docs/chunks/web（WebP＋meshopt；可加 --si）
+python3 extract.py      # 春草廬.html → docs/（index.html＋app.js＋vendor decoder＋manifest）
+（compress.mjs 直接寫 docs/chunks/web，無需複製）
 node verify-raw.mjs     # 結構驗證（可選）
 node browser-test.mjs   # headless Chrome 驗收（需先起 server）
 ```
@@ -33,13 +33,13 @@ node browser-test.mjs   # headless Chrome 驗收（需先起 server）
 ## 本地預覽
 
 ```
-cd site && python3 -m http.server 8765
+cd docs && python3 -m http.server 8765
 # 開 http://127.0.0.1:8765/ ；視角可用 hash：#一樓 #二樓 #右翼 #全景 …
 ```
 
 ## 部署
 
-`site/` 是純靜態目錄，可整個丟上 Cloudflare Pages／GitHub Pages／Railway static／任何 static host。
+`docs/` 是純靜態目錄，可整個丟上 Cloudflare Pages／GitHub Pages／Railway static／任何 static host。
 chunk 有長網拍快取價值（檔名無 hash 時部署前可自行加指紋）。
 
 ## 踩過的坑（gltf-transform v4.5）
